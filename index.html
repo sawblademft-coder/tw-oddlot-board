@@ -253,6 +253,11 @@
         <div class="brand-title">盤後零股實戰看板</div>
         <div class="brand-sub" id="lastSyncText">13:40–14:30 盤後零股｜紀律大於預測</div>
       </div>
+      <div class="ver-switcher" style="display:inline-flex;align-items:center;gap:2px;margin-left:8px;background:rgba(15,23,42,0.09);padding:3px;border-radius:999px;">
+        <a href="./" style="background:#0f172a;color:#fff;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;text-decoration:none;">V1</a>
+        <a href="./v2.1/" style="color:#334155;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none;">V2.1</a>
+        <a href="./v2.2/" style="color:#334155;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none;">V2.2</a>
+      </div>
     </div>
 
     <nav class="desktop-nav" id="desktopNav">
@@ -798,6 +803,31 @@
                 </tr>
               </thead>
               <tbody id="olC3mBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-light" style="margin-top:14px;">
+          <div class="card-title-row">
+            <div class="card-title">🔄 每 1 個月獨立起點實測（60 期，每期重開 $100,000）</div>
+          </div>
+          <div id="olC1mSummaryBar" style="margin-bottom:10px; font-size:12px; font-weight:600; color:#334155;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>期別</th>
+                  <th>獨立 1 個月區間</th>
+                  <th class="text-right">起始資金</th>
+                  <th class="text-right">期末淨值</th>
+                  <th class="text-right">策略報酬</th>
+                  <th class="text-right">同期大盤</th>
+                  <th class="text-right">期內 MDD</th>
+                  <th class="text-right">勝率 / 停損</th>
+                  <th>期間選入標的</th>
+                </tr>
+              </thead>
+              <tbody id="olC1mBody"></tbody>
             </table>
           </div>
         </div>
@@ -1626,6 +1656,12 @@
 
       document.getElementById('olC6mBody').innerHTML = (bt.independent6M.cohorts || []).map(rowHtml).join('');
       document.getElementById('olC3mBody').innerHTML = (bt.independent3M.cohorts || []).map(rowHtml).join('');
+      if (bt.independent1M && document.getElementById('olC1mBody')) {
+        const s1 = bt.independent1M.summary;
+        document.getElementById('olC1mSummaryBar').innerHTML =
+          `平均報酬：<b>${s1.avgReturnPct >= 0 ? '+' : ''}${s1.avgReturnPct}%</b> ｜ 中位數：<b>${s1.medianReturnPct >= 0 ? '+' : ''}${s1.medianReturnPct}%</b> ｜ 正報酬：<b>${s1.positivePeriods}/${s1.totalPeriods} (${s1.positiveRatePct}%)</b> ｜ 贏過大盤：<b>${s1.beatBenchmarkCount}/${s1.totalPeriods}</b> ｜ 平均 MDD：<b>${s1.avgMddPct}%</b>`;
+        document.getElementById('olC1mBody').innerHTML = (bt.independent1M.cohorts || []).map(rowHtml).join('');
+      }
     }
 
     function renderSopOverview() {
